@@ -22,3 +22,16 @@ Abra http://localhost:5173/. Navegação: ← → · F tela cheia · S notas do 
 - `assets/` — logos DETIN-GETAG, Governo do Amazonas e SEDUC
 - `assets/equipe/` e `src/equipe.json` — fotos padronizadas e funções da equipe (gerados por `npm run equipe` a partir de `IMG DA EQUIPE/`)
 - `scripts/shoot.mjs` — verificação visual com Playwright
+
+## Relatório GETAG (PDF)
+
+```bash
+npm run relatorio
+```
+
+Gera `relatorio/Relatorio-GETAG.pdf` (versão padrão) e `relatorio/Relatorio-GETAG-timbrado.pdf` (papel timbrado da SEDUC), com sumário e numeração de páginas. Requer Google Chrome (ou Edge) e Python com PyMuPDF.
+
+- `scripts/relatorio.mjs` — conteúdo do relatório e geração dos PDFs
+- `scripts/relatorio.css` e `scripts/relatorio-timbrado.css` — diagramação das duas versões
+- `scripts/timbrado.css`, `scripts/aplica-timbrado.py` e `assets/timbrado/` — papel timbrado aplicado em todas as páginas
+- `scripts/preenchimento.py` — mede o preenchimento das páginas para evitar páginas quase vazias

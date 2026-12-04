@@ -1,0 +1,35 @@
+
+/* ---------- variante com papel timbrado (SEDUC · SECOM vertical) ---------- */
+@font-face { font-family: 'Montserrat'; src: url('__MONT__'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('__MONT_B__'); font-weight: 700; }
+
+/* margens da área útil; os elementos do timbrado são posicionados em coordenadas da folha */
+@page {
+  margin: 50mm 25mm 44mm 25mm;
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @bottom-center { content: counter(page); font: 600 8pt 'Inter'; color: #1b335d; }
+}
+@page cover { margin: 50mm 25mm 44mm 25mm; @bottom-center { content: none; } }
+@page toc { @bottom-center { content: none; } }
+
+/* capa dentro do timbrado */
+.timbrado .cover { position: relative; height: auto; width: auto; background: none; overflow: visible; min-height: 200mm; }
+.timbrado .cover .ct { position: static; padding-top: 45mm; }
+.timbrado .cover .foot { position: static; margin-top: 45mm; }
+.timbrado .toc h2 { margin-top: 0; }
+.timbrado .toc h2 { margin-bottom: 3mm; font-size: 22pt; }
+.timbrado .toc li.l1 { margin-top: 1.8mm; font-size: 10pt; }
+.timbrado .toc li.l2 { margin-top: 0; font-size: 8.6pt; }
+.timbrado table.mini td { padding-top: 1.1mm; padding-bottom: 1.1mm; }
+.timbrado .team { gap: 2.5mm 0; margin-top: 4mm; }
+.timbrado .team figure { flex-basis: 12.5%; }
+.timbrado .team img { width: 12.5mm; height: 12.5mm; }
+.timbrado .team figcaption b { font-size: 7pt; }
+.timbrado .team figcaption span { font-size: 6.2pt; }
+.timbrado table.mini.areas { float: right; min-width: 0; width: 56mm; margin: 0 0 3mm 7mm; font-size: 8.2pt; }
+.timbrado table.mini.areas td { padding: 0.7mm 2mm; }
+.timbrado .team { clear: both; padding-top: 3mm; }
+.timbrado table.mini.areas { display: table; }
+.timbrado .areas-strip { display: none; }

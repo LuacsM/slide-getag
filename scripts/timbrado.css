@@ -1,0 +1,14 @@
+@font-face { font-family: 'Montserrat'; src: url('__MONT__'); font-weight: 400; }
+@page { size: A4; margin: 0; }
+html, body { margin: 0; }
+html { width: 210mm; height: 297mm; overflow: hidden; }
+.lh-ondas { clip-path: inset(0 0 0 0); }
+body { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+.lh { position: absolute; }
+.lh img { display: block; width: 100%; height: 100%; }
+.lh-ondas { left: 166.3mm; top: -15.5mm; width: 43.7mm; height: 68.1mm; overflow: hidden; }
+.lh-ondas img { width: 73.7mm; max-width: none; }
+.lh-gov { left: 72.75mm; top: 13.3mm; width: 64.5mm; height: 16.9mm; }
+.lh-seduc { left: 146.7mm; top: 267.5mm; width: 50mm; height: 14.3mm; }
+.lh-end { left: 12mm; top: 268.5mm; width: 80mm; font: 400 9pt/1.35 'Montserrat', Arial, sans-serif; color: #1b335d; }
+.lh-end p { margin: 0; }

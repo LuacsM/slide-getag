@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "shoot": "node scripts/shoot.mjs",
-    "equipe": "node scripts/team-photos.cjs"
+    "equipe": "node scripts/team-photos.cjs",
+    "relatorio": "node scripts/relatorio.mjs"
   },
   "keywords": [],
   "author": "",
