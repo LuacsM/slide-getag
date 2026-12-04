@@ -19,7 +19,7 @@ const PEOPLE = {
   'Daniel Marques': ['Daniel Marques', 'Gerente', 'Gestão'],
   'ANDRE ELIEL': ['André Eliel', 'Arquiteto de Software', 'Arquitetura'],
   'Lucas Maia': ['Lucas Maia', 'Analista de Requisitos', 'Requisitos'],
-  'rejane amorim': ['Rejane Amorim', 'Gerente de Projetos', 'Gestão'],
+  'rejane amorim': ['Rejane Amorim', 'Analista de Requisitos', 'Requisitos'],
   'nadiele praia': ['Nadiele Praia', 'Analista de Requisitos', 'Requisitos'],
   'TAYNARA SILVADA': ['Taynara Silvada', 'Analista de Requisitos', 'Requisitos'],
   'ANDREMAR NEVES': ['Andremar Neves', 'Desenvolvedor', 'Desenvolvimento'],

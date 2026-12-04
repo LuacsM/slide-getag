@@ -426,31 +426,31 @@
       <section data-id="nuvem" data-era="Riscos" class="s-nuvem">
         <div class="eyebrow mono"><span class="line"></span>Estratégia proposta</div>
         <h2 class="title">
-          <span class="mask"><span class="w">Produção</span></span><br/>
-          <span class="mask"><span class="w serif">em nuvem.</span></span>
+          <span class="mask"><span class="w">Ambiente</span></span><br/>
+          <span class="mask"><span class="w serif">em containers.</span></span>
         </h2>
-        <p class="lede">O ambiente de produção migra para nuvem gerenciada pela equipe técnica da SEDUC. Desenvolvimento e homologação permanecem na infraestrutura interna.</p>
+        <p class="lede">O ambiente interno de desenvolvimento e homologação migra para containers. O ambiente de produção permanece no datacenter da PRODAM.</p>
         <ul class="answers">
-          <li><i></i><div><b>Alta disponibilidade</b><span>redundância de energia, rede e servidores</span></div></li>
-          <li><i></i><div><b>Escalabilidade</b><span>capacidade ajustada aos picos, como matrículas e avaliações</span></div></li>
-          <li><i></i><div><b>Segurança reforçada</b><span>backups automatizados, gestão de incidentes e controle de acesso</span></div></li>
-          <li><i></i><div><b>Governança de mudanças</b><span>manutenções e regras de rede sob controle da equipe</span></div></li>
+          <li><i></i><div><b>Padronização de ambientes</b><span>mesma configuração em desenvolvimento, homologação e produção</span></div></li>
+          <li><i></i><div><b>Entregas mais ágeis</b><span>implantação automatizada, versionada e reversível</span></div></li>
+          <li><i></i><div><b>Isolamento e segurança</b><span>aplicações isoladas, com imagens controladas e auditáveis</span></div></li>
+          <li><i></i><div><b>Uso eficiente da infraestrutura</b><span>melhor aproveitamento dos servidores internos</span></div></li>
         </ul>
         <div class="cloud">
           <div class="from">
-            <div class="fb stay"><span>Permanece</span>Ambiente interno<small>desenvolvimento · homologação</small></div>
-            <div class="fb move"><span>Migra</span>Produção atual<small>datacenter PRODAM</small></div>
+            <div class="fb stay"><span>Permanece</span>Produção<small>datacenter PRODAM</small></div>
+            <div class="fb move"><span>Migra</span>Ambiente interno<small>desenvolvimento · homologação</small></div>
           </div>
           <svg class="links" viewBox="0 0 780 110" preserveAspectRatio="none"><path class="l-stay" d="M 195 0 C 195 65, 390 45, 390 110"/><path class="l-move" d="M 585 0 C 585 65, 390 45, 390 110"/></svg>
           <div class="link-labels mono"><span>deploy</span><span>migração</span></div>
           <div class="cloud-card">
-            <div class="cloud-h"><svg viewBox="0 0 64 40" class="cloud-ico"><path d="M18 36h30a12 12 0 0 0 1-24 16 16 0 0 0-30-2A12 12 0 0 0 18 36z"/></svg><div><span class="mono">Ambiente de produção</span><h3>Nuvem SEDUC</h3></div></div>
+            <div class="cloud-h"><svg viewBox="0 0 64 40" class="cloud-ico"><path d="M5 7h54v28H5z"/><path d="M15 11v20M24 11v20M33 11v20M42 11v20M51 11v20"/></svg><div><span class="mono">Ambiente interno</span><h3>Containers</h3></div></div>
             <div class="layer l-app"><span class="mono">Camada</span><b>Aplicações</b></div>
-            <div class="layer l-infra"><span class="mono">Camada</span><b>Infraestrutura</b></div>
+            <div class="layer l-infra"><span class="mono">Camada</span><b>Infraestrutura interna</b></div>
             <div class="owner mono">Gestão: equipe técnica da SEDUC</div>
           </div>
         </div>
-        <aside class="notes">Somente o ambiente de produção vai para a nuvem, gerenciada pela equipe técnica da SEDUC (infraestrutura e aplicações). O ambiente interno continua para desenvolvimento e homologação. Ganhos: alta disponibilidade, escalabilidade, segurança e governança de mudanças.</aside>
+        <aside class="notes">O ambiente interno (desenvolvimento e homologação) migra para containers, gerenciados pela equipe técnica da SEDUC. A produção continua no datacenter da PRODAM e recebe as versões por deploy. Ganhos: padronização de ambientes, entregas mais ágeis, isolamento e segurança, uso eficiente da infraestrutura.</aside>
       </section>
 
       <!-- ===================== 11 · CAPÍTULO FUTURO ===================== -->
@@ -498,7 +498,7 @@
         </h2>
         <div class="prio">
           <div class="spine"></div>
-          <div class="pr"><span class="pn serif">1</span><div><h3>Migrar a produção para a nuvem</h3><p>Alta disponibilidade, escalabilidade e segurança, sob gestão da equipe técnica da SEDUC.</p></div></div>
+          <div class="pr"><span class="pn serif">1</span><div><h3>Migrar o ambiente interno para containers</h3><p>Padronização, entregas ágeis e segurança, com a produção mantida no datacenter da PRODAM.</p></div></div>
           <div class="pr"><span class="pn serif">2</span><div><h3>Manter a base tecnológica atualizada</h3><p>Evolução de versões alinhada ao ciclo de suporte, priorizando folha, admissão e controle de acesso.</p></div></div>
           <div class="pr"><span class="pn serif">3</span><div><h3>Consolidar a plataforma comum</h3><p>API Gateway/CAPI, autenticação Gov.br, observabilidade e backups como padrão de todo novo sistema.</p></div></div>
           <div class="pr"><span class="pn serif">4</span><div><h3>Priorizar a conclusão do que está em execução</h3><p>Entregar os <span class="counter" data-to="andamento">0</span> projetos em execução, incluindo SME Digital e App GPTEC.</p></div></div>
@@ -514,7 +514,7 @@
           <div class="beam"></div>
           <div class="tc t-pas"><span class="mono">Passado</span><p>Lacunas e processos manuais deram lugar a <b>sistemas próprios</b>.</p></div>
           <div class="tc t-pre"><span class="mono">Presente</span><p><b><span class="counter" data-to="producao">0</span> soluções em produção</b>, em 9 domínios da educação.</p></div>
-          <div class="tc t-fut"><span class="mono">Futuro</span><p><b><span class="counter" data-to="futuro">0</span> novas entregas</b> e produção em nuvem.</p></div>
+          <div class="tc t-fut"><span class="mono">Futuro</span><p><b><span class="counter" data-to="futuro">0</span> novas entregas</b> e ambiente interno em containers.</p></div>
         </div>
         <div class="signoff"><span class="split">Obrigado.</span></div>
         <svg class="waves" data-waves="sintese" viewBox="0 0 2000 260" preserveAspectRatio="none"></svg>

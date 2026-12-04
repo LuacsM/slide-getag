@@ -17,12 +17,6 @@
       "img": "./assets/equipe/daniel-marques.jpg"
     },
     {
-      "name": "Rejane Amorim",
-      "role": "Gerente de Projetos",
-      "group": "Gestão",
-      "img": "./assets/equipe/rejane-amorim.jpg"
-    },
-    {
       "name": "André Eliel",
       "role": "Arquiteto de Software",
       "group": "Arquitetura",
@@ -39,6 +33,12 @@
       "role": "Analista de Requisitos",
       "group": "Requisitos",
       "img": "./assets/equipe/nadiele-praia.jpg"
+    },
+    {
+      "name": "Rejane Amorim",
+      "role": "Analista de Requisitos",
+      "group": "Requisitos",
+      "img": "./assets/equipe/rejane-amorim.jpg"
     },
     {
       "name": "Taynara Silvada",
