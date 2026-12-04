@@ -17,6 +17,12 @@
       "img": "./assets/equipe/daniel-marques.jpg"
     },
     {
+      "name": "Rejane Amorim",
+      "role": "Gerente de Projetos",
+      "group": "Gestão",
+      "img": "./assets/equipe/rejane-amorim.jpg"
+    },
+    {
       "name": "André Eliel",
       "role": "Arquiteto de Software",
       "group": "Arquitetura",
@@ -33,12 +39,6 @@
       "role": "Analista de Requisitos",
       "group": "Requisitos",
       "img": "./assets/equipe/nadiele-praia.jpg"
-    },
-    {
-      "name": "Rejane Amorim",
-      "role": "Analista de Requisitos Sênior",
-      "group": "Requisitos",
-      "img": "./assets/equipe/rejane-amorim.jpg"
     },
     {
       "name": "Taynara Silvada",
@@ -108,39 +108,39 @@
     },
     {
       "name": "Diego Sousa",
-      "role": "Cientista de Dados",
+      "role": "Analista de Dados",
       "group": "Dados",
       "img": "./assets/equipe/diego-sousa.jpg"
     },
     {
+      "name": "Eduardo Barbosa",
+      "role": "Analista de Dados",
+      "group": "Dados",
+      "img": "./assets/equipe/eduardo-barbosa.jpg"
+    },
+    {
       "name": "Márcio Lobato",
-      "role": "Cientista de Dados",
+      "role": "Analista de Dados",
       "group": "Dados",
       "img": "./assets/equipe/marcio-lobato.jpg"
     },
     {
       "name": "Mirian Lima",
-      "role": "Cientista de Dados",
+      "role": "Analista de Dados",
       "group": "Dados",
       "img": "./assets/equipe/mirian-lima.jpg"
     },
     {
       "name": "Rafael Jesus",
-      "role": "Cientista de Dados",
+      "role": "Analista de Dados",
       "group": "Dados",
       "img": "./assets/equipe/rafael-jesus.jpg"
     },
     {
       "name": "Thuan Matheus",
-      "role": "Cientista de Dados",
+      "role": "Analista de Dados",
       "group": "Dados",
       "img": "./assets/equipe/thuan-matheus.jpg"
-    },
-    {
-      "name": "Eduardo Barbosa",
-      "role": "Administrador de Banco de Dados",
-      "group": "Banco de Dados",
-      "img": "./assets/equipe/eduardo-barbosa.jpg"
     },
     {
       "name": "Rafael Pires",
@@ -153,12 +153,6 @@
       "role": "Estagiário",
       "group": "Estágio",
       "img": "./assets/equipe/giovane-carvalho.jpg"
-    },
-    {
-      "name": "Samarlon de Souza",
-      "role": "Estagiário",
-      "group": "Estágio",
-      "img": "./assets/equipe/samarlon-de-souza.jpg"
     }
   ]
 }

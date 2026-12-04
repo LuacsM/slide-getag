@@ -19,7 +19,7 @@ const PEOPLE = {
   'Daniel Marques': ['Daniel Marques', 'Gerente', 'Gestão'],
   'ANDRE ELIEL': ['André Eliel', 'Arquiteto de Software', 'Arquitetura'],
   'Lucas Maia': ['Lucas Maia', 'Analista de Requisitos', 'Requisitos'],
-  'rejane amorim': ['Rejane Amorim', 'Analista de Requisitos Sênior', 'Requisitos'],
+  'rejane amorim': ['Rejane Amorim', 'Gerente de Projetos', 'Gestão'],
   'nadiele praia': ['Nadiele Praia', 'Analista de Requisitos', 'Requisitos'],
   'TAYNARA SILVADA': ['Taynara Silvada', 'Analista de Requisitos', 'Requisitos'],
   'ANDREMAR NEVES': ['Andremar Neves', 'Desenvolvedor', 'Desenvolvimento'],
@@ -31,16 +31,16 @@ const PEOPLE = {
   'MAX CARDOSO': ['Max Cardoso', 'Desenvolvedor', 'Desenvolvimento'],
   'PEDRO HENRIQUE': ['Pedro Henrique', 'Desenvolvedor', 'Desenvolvimento'],
   'RHANIEL MIRANDA': ['Rhaniel Miranda', 'Desenvolvedor', 'Desenvolvimento'],
-  'DIEGO SOUSA': ['Diego Sousa', 'Cientista de Dados', 'Dados'],
-  'marcio lobato': ['Márcio Lobato', 'Cientista de Dados', 'Dados'],
-  'mirian lima': ['Mirian Lima', 'Cientista de Dados', 'Dados'],
-  'rafael jesus': ['Rafael Jesus', 'Cientista de Dados', 'Dados'],
-  'THUAN MATHEUS': ['Thuan Matheus', 'Cientista de Dados', 'Dados'],
+  'DIEGO SOUSA': ['Diego Sousa', 'Analista de Dados', 'Dados'],
+  'marcio lobato': ['Márcio Lobato', 'Analista de Dados', 'Dados'],
+  'mirian lima': ['Mirian Lima', 'Analista de Dados', 'Dados'],
+  'rafael jesus': ['Rafael Jesus', 'Analista de Dados', 'Dados'],
+  'THUAN MATHEUS': ['Thuan Matheus', 'Analista de Dados', 'Dados'],
   'Natália Araújo': ['Natália Araújo', 'Analista de Testes', 'Qualidade'],
   'RAFAEL PIRES': ['Rafael Pires', 'Administrador de Banco de Dados', 'Banco de Dados'],
-  'Eduardo Barbosa': ['Eduardo Barbosa', 'Administrador de Banco de Dados', 'Banco de Dados'],
+  'Eduardo Barbosa': ['Eduardo Barbosa', 'Analista de Dados', 'Dados'],
   'Giovane Carvalho': ['Giovane Carvalho', 'Estagiário', 'Estágio'],
-  'Samarlon de Souza': ['Samarlon de Souza', 'Estagiário', 'Estágio'],
+  'Samarlon de Souza': null, // não faz mais parte da equipe
 };
 
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -126,9 +126,10 @@ const KEYS = Object.keys(PEOPLE).sort((a, b) => b.length - a.length);
   fs.mkdirSync(OUT, { recursive: true });
   // cada pessoa usa a foto mais recente da pasta (ex.: "max cardoso atualizado.png" substitui a antiga)
   const latest = new Map();
-  for (const file of fs.readdirSync(SRC).filter((f) => /\.(png|jpe?g)$/i.test(f))) {
+  for (const file of fs.readdirSync(SRC).filter((f) => /\.(png|jpe?g|webp)$/i.test(f))) {
     const key = KEYS.find((k) => norm(file).startsWith(norm(k)));
     if (!key) throw new Error('Sem cadastro: ' + file);
+    if (!PEOPLE[key]) continue; // ex-integrante: foto ignorada
     const t = fs.statSync(path.join(SRC, file)).mtimeMs;
     if (!latest.has(key) || latest.get(key).t < t) latest.set(key, { file, t });
   }
