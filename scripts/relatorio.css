@@ -66,7 +66,7 @@ h3.plain { font-size: 11pt; margin-top: 6mm; }
 .intro { break-after: avoid; color: var(--muted); font-size: 9.4pt; margin-bottom: 4mm; }
 .src { font-size: 7.5pt; color: var(--dim); }
 
-.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin: 6mm 0 4mm; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 6mm 0 4mm; }
 .kpis div { padding: 4mm 3.5mm; border-radius: 3mm; background: var(--soft); border-top: 2.5px solid var(--green); }
 .kpis b { display: block; font: 700 22pt/1 'Inter'; letter-spacing: -0.03em; }
 .kpis span { display: block; margin-top: 1.5mm; font-size: 8pt; color: var(--muted); line-height: 1.3; }

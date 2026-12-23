@@ -16,14 +16,12 @@ const VALUES = {
   producao: S.producao,
   andamento: S.andamento,
   futuro: S.futuro,
-  descontinuado: S.descontinuado,
   paralisado: S.paralisado,
   atencao: S.paralisado + S.sem_status,
   pipeline: S.futuro + S.andamento,
   prodPct: pct(S.producao, data.total),
   prod2026: data.producao2026,
   prod2026Pct: pct(data.producao2026, S.producao),
-  descPainel: data.descontinuadosPainel,
   semSuporte: data.tecnologia.semSuporte,
   comVersao: data.tecnologia.comVersao,
   laravelLegado: data.tecnologia.laravelLegado,
@@ -38,7 +36,6 @@ const STATUS_SEGMENTS = [
   { label: 'Em produção', v: S.producao, color: '#224c9c' },
   { label: 'Em desenvolvimento ou homologação', v: S.andamento, color: '#0093d3' },
   { label: 'Entrega futura', v: S.futuro, color: '#22a33c' },
-  { label: 'Descontinuadas', v: S.descontinuado, color: '#b6bdd0' },
   { label: 'Paralisadas ou sem status', v: S.paralisado + S.sem_status, color: '#e39aa7' },
 ].filter((s) => s.v > 0);
 const TYPES = [
@@ -98,11 +95,8 @@ document.getElementById('types').innerHTML = TYPES.map(
 
 // unidades (1 ponto = 1 iniciativa)
 const UNIT_GROUPS = {
-  passado: Array(S.descontinuado).fill('descontinuado'),
-  presente: [
-    ...Array(S.producao).fill('producao'), ...Array(S.andamento).fill('andamento'),
-    ...Array(S.paralisado).fill('paralisado'), ...Array(S.sem_status).fill('sem_status'),
-  ],
+  producao: Array(S.producao).fill('producao'),
+  andamento: Array(S.andamento).fill('andamento'),
   futuro: Array(S.futuro).fill('futuro'),
 };
 $('.ugroup').forEach((g) => {
@@ -113,17 +107,10 @@ $('.ugroup').forEach((g) => {
 $('.split').forEach((el) => {
   el.innerHTML = [...el.textContent].map((c) => (c === ' ' ? ' ' : `<span class="ch">${c}</span>`)).join('');
 });
-// traço do ledger e varredura das colunas
-$('.ledger .lrow:not(.head)').forEach((r) => r.insertAdjacentHTML('beforeend', '<i class="strike"></i>'));
+// varredura das colunas
 $('.col').forEach((c) => c.insertAdjacentHTML('afterbegin', '<i class="sweep"></i>'));
 $('.p-n').forEach((el) => (el.dataset.v = el.textContent));
 $('.risks li').forEach((li) => li.insertAdjacentHTML('afterbegin', '<i class="dot"></i>'));
-
-// linha do tempo de fim de suporte
-const T0 = new Date('2025-01-01'), T1 = new Date('2027-06-01'), TODAY = new Date('2026-11-01');
-const tpos = (d) => ((new Date(d) - T0) / (T1 - T0)) * 100;
-$('.eol [data-date]').forEach((el) => (el.style.left = `${tpos(el.dataset.date + '-01')}%`));
-const TODAY_PCT = tpos(TODAY);
 
 // ondas da marca: linhas finas que se cruzam (azul e verdes), como na papelaria SEDUC/GOVAM
 const WAVE_COLORS = ['#224c9c', '#0a7434', '#22a33c', '#5bb463'];
@@ -443,34 +430,6 @@ const choreo = {
     },
   },
 
-  ciclo: {
-    enter(root) {
-      const tl = gsap.timeline();
-      eyebrowIn(root, tl);
-      wordsIn(root, tl, 0.15);
-      // o "arquivo": linhas decodificadas em sequência e depois riscadas
-      tl.fromTo(root.querySelector('.ledger'), { opacity: 0, y: 50, clipPath: 'inset(0% 0% 100% 0% round 22px)' },
-        { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.1, ease: 'expo.out' }, 0.6);
-      tl.fromTo($('.lrow', root), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, 0.75);
-      $('.lrow:not(.head) span:first-child', root).forEach((s, i) => tl.add(scramble(s, 0.55), 0.5 + i * 0.07));
-      tl.fromTo($('.strike', root), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.inOut', stagger: 0.08 }, 1.6);
-      tl.to($('.lrow:not(.head):not(.hl)', root), { opacity: 0.42, duration: 0.6, stagger: 0.05 }, 1.9);
-      tl.fromTo(root.querySelector('.ratio-num'), { opacity: 0, scale: 0.8, filter: 'blur(18px)', transformOrigin: '0% 100%' },
-        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out' }, 0.9);
-      counters(root, tl, 0.9, 1.6);
-      fadeUp(tl, root.querySelector('.ratio p'), 1.4);
-      // evolução: o antigo dá lugar ao novo
-      $('.ev', root).forEach((ev, i) => {
-        const at = 2.5 + i * 0.4;
-        tl.fromTo(ev.querySelector('.old'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, at)
-          .fromTo(ev.querySelector('i'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'expo.inOut' }, at + 0.2)
-          .fromTo(ev.querySelector('.new'), { opacity: 0, x: -16, filter: 'blur(6px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' }, at + 0.55);
-      });
-      return tl;
-    },
-    exit: genericExit,
-  },
-
   presente: {
     enter(root) {
       const tl = gsap.timeline();
@@ -569,25 +528,7 @@ const choreo = {
         { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out' }, 0.4);
       counters(root, tl, 0.4, 1.6);
       fadeUp(tl, root.querySelector('.alert-cap'), 1.0);
-      // a agulha "hoje" avança e cada versão que ela ultrapassa perde suporte
-      const marks = $('.mk', root);
-      marks.forEach((m) => m.classList.remove('dead', 'lit'));
-      tl.fromTo([root.querySelector('.axis'), root.querySelector('.years')], { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
-      tl.fromTo(marks, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0.8);
-      const T = 2.6, start = 1.4;
-      tl.fromTo(root.querySelector('.playhead'), { left: '0%', opacity: 0 }, { left: `${TODAY_PCT}%`, opacity: 1, duration: T, ease: 'power1.inOut' }, start);
-      tl.fromTo(root.querySelector('.axis-fill'), { width: '0%' }, { width: `${TODAY_PCT}%`, duration: T, ease: 'power1.inOut' }, start);
-      marks.forEach((m) => {
-        const p = parseFloat(m.style.left);
-        if (m.classList.contains('safe')) {
-          tl.add(() => m.classList.add('lit'), start + T + 0.1);
-        } else {
-          const at = start + T * Math.min(1, p / TODAY_PCT);
-          tl.add(() => m.classList.add('dead'), at);
-        }
-      });
-      tl.fromTo($('.fact', root), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.15 }, 3.4);
-      fadeUp(tl, root.querySelector('.source'), 3.8);
+      tl.fromTo($('.step', root), { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out', stagger: 0.18 }, 1.1);
       return tl;
     },
     exit: genericExit,

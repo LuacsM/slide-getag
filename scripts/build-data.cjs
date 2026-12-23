@@ -59,10 +59,11 @@ const laravelLegado = ativos.filter((i) => i.laravel.some((v) => v <= 11));
 const nodeLegado = ativos.filter((i) => i.node.some((v) => v <= 20));
 const semSuporte = comVersao.filter((i) => i.laravel.some((v) => v <= 11) || i.node.some((v) => v <= 20));
 
+// projetos encerrados ficam fora da apresentação e do relatório: os totais consideram só o portfólio ativo
 const data = {
-  total: items.length,
-  porStatus: count((i) => i.status),
-  porTipo: count((i) => i.tipo),
+  total: ativos.length,
+  porStatus: count((i) => i.status, ativos),
+  porTipo: count((i) => i.tipo, ativos),
   producaoPorTipo: count((i) => i.tipo, prod),
   producao2026: prod.filter((i) => i.ano === 2026).length,
   tecnologia: {
@@ -73,10 +74,9 @@ const data = {
   },
   qualidade: {
     semStatus: items.filter((i) => i.status === 'sem_status').length,
-    semAno: items.filter((i) => i.anoVazio).length,
+    semAno: ativos.filter((i) => i.anoVazio).length,
     linhasRef: items.filter((i) => i.ref).length,
   },
-  descontinuadosPainel: items.filter((i) => i.status === 'descontinuado' && i.tipo === 'analytics').length,
   versao2026: items.filter((i) => i.ano === 2026).length,
   futuros: items.filter((i) => i.status === 'futuro').map((i) => i.nome),
   andamento: items.filter((i) => i.status === 'andamento').map((i) => i.nome),

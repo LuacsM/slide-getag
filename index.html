@@ -58,13 +58,13 @@
           <span class="mask"><span class="w serif">no portfólio.</span></span>
         </h2>
         <div class="units" id="units">
-          <div class="ugroup" data-group="passado">
+          <div class="ugroup" data-group="producao">
             <div class="ugrid"></div>
-            <div class="ulabel"><span class="era-tag mono">Passado</span><b class="counter" data-to="descontinuado">0</b><span>projetos concluídos, com escopo e prazo definidos</span></div>
+            <div class="ulabel"><span class="era-tag mono">Em produção</span><b class="counter" data-to="producao">0</b><span>soluções em uso na rede</span></div>
           </div>
-          <div class="ugroup" data-group="presente">
+          <div class="ugroup" data-group="andamento">
             <div class="ugrid"></div>
-            <div class="ulabel"><span class="era-tag mono">Presente</span><b><span class="counter" data-to="producao">0</span> <em>+</em> <span class="counter" data-to="andamento">0</span></b><span>em produção e em desenvolvimento</span></div>
+            <div class="ulabel"><span class="era-tag mono">Em execução</span><b class="counter" data-to="andamento">0</b><span>em desenvolvimento, em homologação ou aguardando liberação</span></div>
           </div>
           <div class="ugroup" data-group="futuro">
             <div class="ugrid"></div>
@@ -105,37 +105,6 @@
           <div class="chip" data-depth="0.8" style="--x:1290px;--y:860px"><div class="c-top"><span class="c-tag mono">Dor</span><em>→ Valida Folha RH</em></div><b>Folha conferida em sistemas externos</b><small><i>Faltava</i> validação própria, ágil e segura</small></div>
         </div>
         <aside class="notes">Antes das soluções: dados sensíveis circulando sem controle de acesso, coleta sem governança, logística física de avaliações, múltiplas credenciais, admissão manual e dependência de sistemas externos na folha.</aside>
-      </section>
-
-      <!-- ===================== 05 · CICLO ===================== -->
-      <section data-id="ciclo" data-era="Passado" class="s-ciclo">
-        <div class="eyebrow mono"><span class="line"></span>Projetos concluídos</div>
-        <h2 class="title">
-          <span class="mask"><span class="w">Dez projetos</span></span><br/>
-          <span class="mask"><span class="w serif">com início, meio e fim.</span></span>
-        </h2>
-        <div class="ratio">
-          <div class="ratio-num"><span class="counter" data-to="descPainel">0</span><small>/10</small></div>
-          <p>eram painéis Power BI de 2024–2025, com escopo e prazo definidos. Os temas permanentes evoluíram para painéis de nova geração.</p>
-        </div>
-        <div class="evolve">
-          <div class="ev"><span class="old">Rendimento Escolar</span><i></i><span class="new">Painel Estratégico do Rendimento Escolar</span></div>
-          <div class="ev"><span class="old">Emendas DETIN</span><i></i><span class="new">Controle e Monitoramento de Execução</span></div>
-        </div>
-        <div class="ledger mono">
-          <div class="lrow head"><span>Projeto</span><span>Tipo</span><span>Ciclo</span></div>
-          <div class="lrow pbi"><span>Acompanhamento Escolar – Notas</span><span>Painel</span><span>2024</span></div>
-          <div class="lrow pbi"><span>Pesquisa de Avaliação Pedagógica</span><span>Painel</span><span>2024</span></div>
-          <div class="lrow pbi"><span>CEPAN Digital</span><span>Painel</span><span>2024</span></div>
-          <div class="lrow pbi"><span>ICMS Dados Educacionais</span><span>Painel</span><span>2024</span></div>
-          <div class="lrow pbi hl"><span>Rendimento Escolar</span><span>Painel</span><span>2024</span></div>
-          <div class="lrow pbi"><span>Prestação de Contas – Convênios</span><span>Painel</span><span>2025</span></div>
-          <div class="lrow pbi hl"><span>Emendas Parlamentares – DETIN</span><span>Painel</span><span>2025</span></div>
-          <div class="lrow"><span>Automail</span><span>Web</span><span>—</span></div>
-          <div class="lrow"><span>Portal GEO</span><span>Web</span><span>—</span></div>
-          <div class="lrow"><span>Portal GEAM</span><span>Web</span><span>—</span></div>
-        </div>
-        <aside class="notes">Projetos com escopo e prazo definidos, encerrados após cumprir o objetivo. Não são falhas: 7 dos 10 eram painéis cujos temas permanentes seguem em versões novas.</aside>
       </section>
 
       <!-- ===================== 06 · CAPÍTULO PRESENTE ===================== -->
@@ -364,12 +333,12 @@
           <span class="mask"><span class="w">Riscos e</span></span><br/>
           <span class="mask"><span class="w serif">mitigação.</span></span>
         </h2>
-        <p class="chapter-sub">Riscos mapeados e sob controle: infraestrutura de hospedagem, ciclo de vida tecnológico e estratégia de mitigação.</p>
+        <p class="chapter-sub">Pontos de atenção em infraestrutura de hospedagem, ciclo de vida tecnológico e estratégia de mitigação.</p>
       </section>
 
       <!-- ===================== RISCOS · INFRAESTRUTURA ===================== -->
       <section data-id="infra" data-era="Riscos" class="s-infra">
-        <div class="eyebrow mono"><span class="line"></span>Riscos de infraestrutura</div>
+        <div class="eyebrow mono"><span class="line"></span>Pontos a alinhar</div>
         <h2 class="title">
           <span class="mask"><span class="w">Hospedagem e</span></span><br/>
           <span class="mask"><span class="w serif">infraestrutura.</span></span>
@@ -377,48 +346,38 @@
         <div class="hosts">
           <div class="host">
             <div class="host-h"><div><span class="host-tag mono">On-premises · SEDUC</span><h3>Datacenter interno</h3></div><b class="host-n" data-v="1">1</b></div>
-            <ul class="risks"><li><b>Ausência de redundância elétrica</b><span>ponto único de falha para os serviços hospedados</span></li></ul>
+            <ul class="risks"><li><b>Redundância elétrica</b><span>para eliminar o ponto único de falha dos serviços hospedados</span></li></ul>
           </div>
           <div class="host wide">
-            <div class="host-h"><div><span class="host-tag mono">Hospedagem terceirizada</span><h3>Datacenter PRODAM</h3></div><b class="host-n" data-v="5">5</b></div>
+            <div class="host-h"><div><span class="host-tag mono">Ambiente de produção</span><h3>Datacenter PRODAM</h3></div><b class="host-n" data-v="5">5</b></div>
             <ul class="risks two">
-              <li><b>Gestão de incidentes</b><span>sem visibilidade para a equipe</span></li>
-              <li><b>Política de backup</b><span>sem garantia de recuperação</span></li>
-              <li><b>Regras de rede alteradas</b><span>sem comunicação prévia</span></li>
-              <li><b>Janelas de manutenção</b><span>sem aviso prévio</span></li>
-              <li class="span"><b>Baixa previsibilidade de disponibilidade</b><span>das aplicações críticas da rede</span></li>
+              <li><b>Gestão de incidentes</b><span>informações compartilhadas com a equipe</span></li>
+              <li><b>Política de backup</b><span>testes periódicos de recuperação</span></li>
+              <li><b>Alterações em regras de rede</b><span>comunicação prévia</span></li>
+              <li><b>Janelas de manutenção</b><span>calendário compartilhado</span></li>
+              <li class="span"><b>Níveis de disponibilidade</b><span>definidos para as aplicações críticas da rede</span></li>
             </ul>
           </div>
         </div>
-        <aside class="notes">Datacenter interno: sem redundância de rede elétrica. PRODAM: controle de incidentes, backup, alterações constantes em regras de rede sem aviso, manutenção programada sem aviso prévio e incerteza quanto à disponibilidade de aplicações críticas.</aside>
+        <aside class="notes">Pontos a alinhar com cada ambiente. Datacenter interno: redundância elétrica. PRODAM: incidentes, backup, regras de rede, janelas de manutenção e níveis de disponibilidade.</aside>
       </section>
 
       <!-- ===================== RISCOS · CICLO DE VIDA TECNOLÓGICO ===================== -->
       <section data-id="risco" data-era="Riscos" class="s-risco">
-        <div class="eyebrow mono"><span class="line"></span>Riscos de ciclo de vida tecnológico</div>
+        <div class="eyebrow mono"><span class="line"></span>Ciclo de vida tecnológico</div>
         <h2 class="title">
           <span class="mask"><span class="w">Evolução</span></span><br/>
           <span class="mask"><span class="w serif">contínua.</span></span>
         </h2>
         <div class="alert-num"><span class="counter" data-to="semSuporte">0</span></div>
-        <p class="alert-cap">aplicações com risco mapeado e atualização de versão planejada, conforme o calendário de suporte de segurança dos fabricantes</p>
+        <p class="alert-cap">aplicações a atualizar para permanecer dentro do ciclo de suporte dos fabricantes</p>
 
-        <div class="eol">
-          <div class="axis"><div class="axis-fill"></div></div>
-          <div class="playhead"><span class="mono">nov/2026</span></div>
-          <div class="mk up" data-date="2025-02"><b>Laravel 8–10</b><span class="mono">fev/2025</span></div>
-          <div class="mk down" data-date="2025-04"><b>Node.js 18</b><span class="mono">abr/2025</span></div>
-          <div class="mk up" data-date="2026-03"><b>Laravel 11</b><span class="mono">mar/2026</span></div>
-          <div class="mk down" data-date="2026-04"><b>Node.js 20</b><span class="mono">abr/2026</span></div>
-          <div class="mk up safe" data-date="2027-02"><b>Laravel 12</b><span class="mono">fev/2027</span></div>
-          <div class="years mono"><span data-date="2025-01">2025</span><span data-date="2026-01">2026</span><span data-date="2027-01">2027</span></div>
+        <div class="steps">
+          <div class="step"><b class="serif">1</b><div><h4>Priorizar os sistemas críticos</h4><p>Folha, admissão e controle de acesso primeiro.</p></div></div>
+          <div class="step"><b class="serif">2</b><div><h4>Atualizar conforme o ciclo de suporte</h4><p>Evolução de versões como rotina de segurança da informação.</p></div></div>
+          <div class="step"><b class="serif">3</b><div><h4>Migrar sete sistemas prioritários</h4><p>Migração tecnológica já prevista no roadmap.</p></div></div>
+          <div class="step"><b class="serif">4</b><div><h4>Monitorar continuamente</h4><p>Observabilidade e backups automatizados.</p></div></div>
         </div>
-
-        <div class="facts">
-          <div class="fact"><b><span class="counter" data-to="laravelLegado">0</span></b><div><h4>aplicações em Laravel 8 a 11</h4><p>Evolução para Laravel 12 ou superior, padrão já adotado no SISPAGE.</p></div></div>
-          <div class="fact"><b><span class="counter" data-to="nodeLegado">0</span></b><div><h4>aplicações em Node.js 18 e 20</h4><p>Evolução para as versões LTS vigentes do Node.js.</p></div></div>
-        </div>
-        <p class="source mono">Calendários de suporte: laravel.com/docs/releases · nodejs.org/about/releases</p>
         <aside class="notes">Todo framework tem um ciclo de suporte definido pelo fabricante. Atualizar versões é rotina de segurança da informação, e a migração já está no roadmap (slide de entregas futuras).</aside>
       </section>
 
@@ -491,10 +450,10 @@
 
       <!-- ===================== 13 · PRIORIDADES ===================== -->
       <section data-id="prioridades" data-era="Futuro" class="s-prioridades">
-        <div class="eyebrow mono"><span class="line"></span>Nossos compromissos</div>
+        <div class="eyebrow mono"><span class="line"></span>Para a próxima gestão</div>
         <h2 class="title one">
           <span class="mask"><span class="w">Cinco</span></span>
-          <span class="mask"><span class="w serif">compromissos.</span></span>
+          <span class="mask"><span class="w serif">recomendações.</span></span>
         </h2>
         <div class="prio">
           <div class="spine"></div>
@@ -504,7 +463,7 @@
           <div class="pr"><span class="pn serif">4</span><div><h3>Priorizar a conclusão do que está em execução</h3><p>Entregar os <span class="counter" data-to="andamento">0</span> projetos em execução, incluindo SME Digital e App GPTEC.</p></div></div>
           <div class="pr"><span class="pn serif">5</span><div><h3>Medir e comunicar resultados</h3><p>Indicadores por solução: tempo de admissão, prazo de resultados do AVAM e usuários ativos.</p></div></div>
         </div>
-        <aside class="notes">Compromissos que a equipe assume a partir deste balanço.</aside>
+        <aside class="notes">Prioridades que a equipe recomenda à próxima gestão a partir deste balanço.</aside>
       </section>
 
       <!-- ===================== 14 · SÍNTESE ===================== -->
@@ -520,7 +479,7 @@
         <svg class="waves" data-waves="sintese" viewBox="0 0 2000 260" preserveAspectRatio="none"></svg>
         <div class="end-logos"><img class="govam" src="./assets/govam-colorida.png" alt="Governo do Amazonas" />
           <div class="row"><img class="seduc" src="./assets/seduc-colorida.png" alt="SEDUC-AM" /><i></i><img class="infos" src="./assets/infos.png" alt="Contato SEDUC-AM" /></div></div>
-        <p class="cover-foot mono">GETAG · SEDUC-AM · Novembro de 2026</p>
+        <p class="cover-foot mono">GETAG · SEDUC-AM · Dezembro de 2026</p>
       </section>
 
     </div>

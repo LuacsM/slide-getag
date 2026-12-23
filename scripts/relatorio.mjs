@@ -11,6 +11,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const require = createRequire(import.meta.url);
 const XLSX = require('xlsx');
+import { TEXTOS } from './relatorio-textos.mjs';
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'relatorio');
 fs.mkdirSync(OUT, { recursive: true });
@@ -82,10 +83,12 @@ const FRENTES = [
 
 // textos revisados quando o registro original está incompleto ou fora do padrão formal
 const OVR = {
+  14: { prob: 'O registro das atividades realizadas fora do expediente, como atendimentos emergenciais e viagens ao interior, não contava com ferramenta própria de acompanhamento.' },
   6: { obj: 'Centralizar o acesso e a divulgação dos sistemas institucionais em uma única plataforma, reunindo links, informações e pontos de entrada das aplicações, com navegação padronizada e experiência unificada para o usuário.' },
   7: { prob: 'As escolas e os setores pedagógicos não tinham acesso direto e seguro aos dados dos estudantes vinculados ao programa Pé-de-Meia.' },
   15: { prob: 'Dificuldade no acompanhamento dos chamados abertos junto à empresa prestadora de serviços, sem lembretes nem notificações de pendências.' },
   21: { prob: 'A equipe de desenvolvimento não dispunha de ferramenta própria para organizar, priorizar e acompanhar suas atividades.' },
+  23: { ben: 'Facilidade e disponibilidade de acesso, criação de cursos customizados (monitorados ou livres), fóruns de discussão e avaliações.' },
   24: { prob: 'A transmissão por rádio e TV via satélite do Centro de Mídias, isoladamente, não supria gargalos críticos de acompanhamento e interação com alunos e professores.' },
   43: { obj: 'Protótipo de plataforma para centralizar informações geoespaciais e dados estruturais das unidades escolares da rede estadual.' },
   46: { prob: 'Não havia ferramenta para gerenciar usuários e seus acessos aos sistemas, e as gerências não tinham autonomia para atribuir acesso às funcionalidades.' },
@@ -114,6 +117,19 @@ const TECH = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FIX = [
   [/especifidades/g, 'especificidades'], [/Digial/g, 'Digital'], [/pendencências/g, 'pendências'], [/discuções/g, 'discussões'],
+  [/vinculadas à educação internas do DETIN/g, 'vinculadas à educação, para uso interno do DETIN'],
+  [/aos gestores fazendo com que os próprios responsáveis por cada sistema detêm a autoridade/g, 'aos gestores, de modo que os próprios responsáveis por cada sistema detenham a autoridade'],
+  [/apoio a tomada/g, 'apoio à tomada'], [/Plataforma analítica, automatizar o processo/g, 'Plataforma analítica que automatiza o processo'],
+  [/as carências tecnológicas e conectividade/g, 'as carências tecnológicas e de conectividade'],
+  [/SEDUC\/AM;/g, 'SEDUC-AM,'], [/um DUMP contendo/g, 'um arquivo contendo'], [/A solução foi implementada em ambiente/g, 'A solução opera em ambiente'],
+  [/Esse cenário torna o processo/g, 'Esse cenário tornava o processo'], [/ e na tomada de decisões/g, ' e a tomada de decisões'],
+  [/, é uma plataforma que reúne/g, ' é uma plataforma que reúne'], [/Escolar - Seduc \(AM\)/g, 'Escolar (SEDUC-AM)'],
+  [/o que compromete a rastreabilidade e aumenta o risco de desvios e inconsistências no uso dos alimentos/g, 'o que dificulta a rastreabilidade e o planejamento do uso dos alimentos'],
+  [/Redução de riscos de desvios e inconsistências no uso dos alimentos/g, 'Maior rastreabilidade no uso dos alimentos'],
+  [/, prevenindo situações semelhantes às ocorridas em outubro de 2026/g, ''],
+  [/mitigar riscos de segurança decorrentes de vulnerabilidades identificadas no ambiente tecnológico atual, baseado em PHP, e modernizar/g, 'reforçar a segurança e modernizar'],
+  [/Fragilidades de segurança/g, 'Necessidade de reforço da segurança'], [/Fragilidade no controle de acessos/g, 'Necessidade de maior controle de acessos'],
+  [/Fragilidade na integridade dos dados/g, 'Necessidade de maior integridade dos dados'],
   [/Foruns/g, 'Fóruns'], [/\.\./g, '.'], [/ ,/g, ','], [/curriculum/g, 'currículo'], [/IOS/g, 'iOS'],
   [/Controlando as origens as especificidades de cada tipo de itens/g, 'Controla também as origens e as especificidades de cada tipo de item.'],
   [/APP AVAM/g, 'App AVAM'], [/Provão DIGITAL/g, 'Provão Digital'], [/Avam WEB/g, 'AVAM Web'], [/Não nominal/g, 'não nominal'], [/Business Intelligence \(BI\)/g, 'BI'],
@@ -156,10 +172,14 @@ const STATUS = (s) => {
   return ['', s];
 };
 const techOf = (i, raw) => TECH[i] || String(raw).replace(/\s+/g, ' ').trim()
-  .replace(/NODE\s?/gi, 'Node.js ').replace(/NodeJs\s?/gi, 'Node.js ').replace(/Node\.js\.js/g, 'Node.js')
+  .replace(/\bnode\s?(?:\.?js)?\s*/gi, 'Node.js ')
   .replace(/NextJs\s?/gi, 'Next.js ').replace(/\bNext (\d)/g, 'Next.js $1').replace(/ReactJs\s?/gi, 'React ')
-  .replace(/^Tecnologias candidatas compiladas:\s*/i, '').replace(/\.Net Core/gi, '.NET Core').replace(/ v(\d)/g, ' $1')
+  .replace(/ v(\d)/g, ' $1')
   .replace(/\s+,/g, ',').replace(/,\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+
+// o relatório circula fora da equipe: só o nome da tecnologia, sem versões nem tecnologias ainda em avaliação
+const techPub = (s) => /candidatas/i.test(s) ? '' : [...new Set(s.split(' · ').map((x) => x.replace(/\sv?\d+(\.\d+)*(?=\s|$)/g, '').trim()))].join(' · ');
+const aAtualizar = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data.json'), 'utf8')).tecnologia.semSuporte;
 
 const P = rows.map((r, i) => {
   const [stKey, stLabel] = STATUS(r.STATUS);
@@ -169,13 +189,17 @@ const P = rows.map((r, i) => {
     i, name, dom, stKey, stLabel,
     type: TYPE[String(r['TIPO PROJETO']).trim()] || (i === 73 ? 'Aplicação web' : 'Plataforma'),
     ano: /^\d{4}$/.test(ano) ? ano : '',
-    tech: techOf(i, r['FRAMEWORK/TECNOLOGIA/VERSÃO']),
+    tech: techPub(techOf(i, r['FRAMEWORK/TECNOLOGIA/VERSÃO'])),
     obj: OVR[i]?.obj || r.OBJETIVO, prob: OVR[i]?.prob || r.PROBLEMA, ben: OVR[i]?.ben || r['BENEFÍCIOS'],
-    techLabel: /candidatas/i.test(r['FRAMEWORK/TECNOLOGIA/VERSÃO']) ? 'Tecnologias candidatas' : 'Tecnologia',
   };
-});
+}).filter((p) => p.stKey !== 'done'); // projetos encerrados não entram no relatório
+for (const [name, tx] of Object.entries(TEXTOS)) {
+  const p = P.find((x) => x.name === name);
+  if (!p) throw new Error(`Texto sem projeto correspondente: ${name}`);
+  Object.assign(p, tx);
+}
 const by = (k) => P.filter((p) => p.stKey === k);
-const N = { total: P.length, prod: by('prod').length, exec: by('exec').length, done: by('done').length, fut: by('fut').length };
+const N = { total: P.length, prod: by('prod').length, exec: by('exec').length, fut: by('fut').length };
 const prod2026 = by('prod').filter((p) => p.ano === '2026').length;
 const pct = (a, b) => Math.round((a / b) * 100);
 const prodType = (t) => by('prod').filter((p) => p.type === t).length;
@@ -191,7 +215,7 @@ function card(p, { benLabel = 'Resultados e benefícios', compact = false } = {}
   const short = [p.prob, p.obj, compact ? '' : p.ben].join('').length < 1100;
   return `<article class="sol${short ? ' short' : ''}">
     <header><h4>${esc(p.name)}</h4><div class="chips">${chips.join('')}</div></header>
-    ${p.tech ? `<p class="tech"><b>${p.techLabel}</b> ${esc(p.tech)}</p>` : ''}
+    ${p.tech ? `<p class="tech"><b>Tecnologia</b> ${esc(p.tech)}</p>` : ''}
     <dl>${rowsHtml}</dl>
   </article>`;
 }
@@ -226,18 +250,17 @@ const sections = [];
 resetSub();
 sections.push(`<section class="chap">${H2('Apresentação')}
   <p>Este relatório consolida o portfólio de soluções tecnológicas concebidas, desenvolvidas e sustentadas pela Gerência de Tecnologia de Apoio à Gestão (GETAG), no âmbito do Departamento de Tecnologia da Informação (DETIN) da Secretaria de Estado de Educação e Desporto Escolar do Amazonas (SEDUC-AM).</p>
-  <p>O documento complementa a apresentação executiva <i>GETAG em números</i>. Enquanto a apresentação privilegia indicadores, este relatório registra o contexto que motivou cada solução, os objetivos perseguidos, os resultados alcançados e a trajetória do portfólio ao longo do tempo. A leitura está organizada em três tempos: o cenário de origem e os projetos concluídos (passado), as soluções em operação e em execução (presente) e o roadmap estratégico (futuro).</p>
+  <p>O documento registra o contexto que motivou cada solução, os objetivos perseguidos, os resultados alcançados e a trajetória do portfólio ao longo do tempo. A leitura está organizada em três tempos: o cenário de origem e os ciclos de entrega (passado), as soluções em operação e em execução (presente) e o roadmap estratégico (futuro).</p>
   <div class="kpis">
     <div><b>${N.total}</b><span>projetos no portfólio</span></div>
     <div><b>${N.prod}</b><span>soluções em produção</span></div>
     <div><b>${N.exec}</b><span>projetos em execução</span></div>
     <div><b>${N.fut}</b><span>entregas planejadas</span></div>
-    <div><b>${N.done}</b><span>projetos concluídos</span></div>
   </div>
   <h3 class="plain">Escopo e referência</h3>
-  <p>O levantamento abrange todos os projetos sob responsabilidade da GETAG: aplicações web, aplicativos móveis, painéis analíticos e iniciativas de plataforma. A posição de referência é dezembro de 2026. As descrições de cada solução foram elaboradas a partir dos registros das equipes responsáveis e revisadas para padronização.</p>
+  <p>O levantamento abrange as soluções em produção, em execução e planejadas sob responsabilidade da GETAG: aplicações web, aplicativos móveis, painéis analíticos e iniciativas de plataforma. A posição de referência é dezembro de 2026. As descrições de cada solução foram elaboradas a partir dos registros das equipes responsáveis e revisadas para padronização.</p>
   <h3 class="plain">Estrutura do documento</h3>
-  <p>A seção 2 apresenta a equipe; a seção 3, a visão geral do portfólio; a seção 4, a trajetória histórica e os projetos concluídos. As seções 5 e 6 detalham as soluções em produção, por domínio, e os projetos em execução. A seção 7 trata dos riscos e da estratégia de mitigação; a seção 8, do roadmap; e as seções 9 e 10 reúnem os compromissos assumidos e as considerações finais. O anexo traz o quadro geral do portfólio.</p>
+  <p>A seção 2 apresenta a equipe; a seção 3, a visão geral do portfólio; a seção 4, a trajetória histórica. As seções 5 e 6 detalham as soluções em produção, por domínio, e os projetos em execução. A seção 7 trata dos riscos e da estratégia de mitigação; a seção 8, do roadmap; e as seções 9 e 10 reúnem as recomendações para a próxima gestão e as considerações finais. O anexo traz o quadro geral do portfólio.</p>
 </section>`);
 
 // 2 · Equipe
@@ -255,11 +278,11 @@ sections.push(`<section class="chap">${H2('A GETAG e sua equipe', `${equipe.team
 // 3 · Visão geral
 resetSub();
 const domCounts = DOMAINS.map(([k, t]) => [t, P.filter((p) => p.dom === k && p.stKey === 'prod').length, P.filter((p) => p.dom === k && p.stKey === 'exec').length]);
-sections.push(`<section class="chap">${H2('Visão geral do portfólio', `${N.total} projetos em três tempos: ${N.done} concluídos, ${N.prod + N.exec} em operação ou em execução e ${N.fut} entregas planejadas.`)}
+sections.push(`<section class="chap">${H2('Visão geral do portfólio', `${N.total} projetos: ${N.prod} em produção, ${N.exec} em execução e ${N.fut} entregas planejadas.`)}
   <div class="bar">
-    <i class="b-done" style="flex:${N.done}"></i><i class="b-prod" style="flex:${N.prod}"></i><i class="b-exec" style="flex:${N.exec}"></i><i class="b-fut" style="flex:${N.fut}"></i>
+    <i class="b-prod" style="flex:${N.prod}"></i><i class="b-exec" style="flex:${N.exec}"></i><i class="b-fut" style="flex:${N.fut}"></i>
   </div>
-  <ul class="legend"><li class="b-done">Concluídos · ${N.done}</li><li class="b-prod">Em produção · ${N.prod}</li><li class="b-exec">Em execução · ${N.exec}</li><li class="b-fut">Entregas futuras · ${N.fut}</li></ul>
+  <ul class="legend"><li class="b-prod">Em produção · ${N.prod}</li><li class="b-exec">Em execução · ${N.exec}</li><li class="b-fut">Entregas futuras · ${N.fut}</li></ul>
   <p>Mais da metade do portfólio (${pct(N.prod, N.total)}%) já opera em produção. Das ${N.prod} soluções em uso, ${prodType('Aplicação web')} são aplicações web, ${prodType('Painel analítico')} são painéis analíticos e ${prodType('Aplicativo móvel')} é aplicativo móvel. O portfólio é dinâmico: ${prod2026} soluções em produção (${pct(prod2026, N.prod)}%) receberam nova versão em 2026.</p>
   ${H3('Abrangência na rede')}
   <p>As ${N.prod + N.exec} soluções em produção ou em execução cobrem nove domínios da educação, da sala de aula à gestão de recursos, o que confere à GETAG papel transversal na operação da rede estadual.</p>
@@ -272,7 +295,6 @@ sections.push(`<section class="chap">${H2('Visão geral do portfólio', `${N.tot
 
 // 4 · Trajetória
 resetSub();
-const doneList = by('done');
 sections.push(`<section class="chap">${H2('Trajetória: de onde partimos', 'O diagnóstico das lacunas operacionais da rede e as primeiras entregas estruturantes.')}
   ${H3('Cenário de origem')}
   <p>Antes das soluções próprias, processos essenciais da rede dependiam de papel, planilhas e terceiros. Os registros de cada projeto descrevem um conjunto recorrente de lacunas:</p>
@@ -285,13 +307,10 @@ sections.push(`<section class="chap">${H2('Trajetória: de onde partimos', 'O di
     <div><b>Folha validada fora de casa</b><p>Conferência da folha de pagamento apoiada em sistemas externos, com limitações de agilidade, segurança e precisão. Resposta: Valida Folha RH.</p></div>
   </div>
   ${H3('Ciclos de entrega')}
-  <p>Os registros de versão evidenciam a evolução do portfólio em três ciclos. Em 2024, a primeira geração de painéis analíticos em Power BI levou à gestão indicadores antes dispersos, como notas, rendimento escolar e formações. Em 2025, o foco se ampliou para processos seletivos digitais, controle de emendas parlamentares e ferramentas internas de gestão da equipe. Em 2026, o portfólio ganhou escala: novas aplicações estruturantes, painéis de nova geração e a renovação de versões de grande parte das soluções em produção.</p>
+  <p>Os registros de versão evidenciam a evolução recente do portfólio. Em 2025, o foco esteve em processos seletivos digitais, controle de emendas parlamentares e ferramentas internas de gestão da equipe. Em 2026, o portfólio ganhou escala: novas aplicações estruturantes, novos painéis e a renovação de versões de grande parte das soluções em produção. A tabela considera os projetos com ano de versão registrado.</p>
   <table class="mini"><thead><tr><th>Ano da última versão</th><th>Projetos</th></tr></thead><tbody>
   ${Object.keys(years).sort().map((y) => `<tr><td>${y}</td><td>${years[y]}</td></tr>`).join('')}
   </tbody></table>
-  ${H3('Projetos concluídos')}
-  <p>Dez projetos cumpriram seu ciclo, com escopo e prazo definidos, e foram encerrados após atingir o objetivo. Não se trata de descontinuidade por falha: sete deles eram painéis de 2024 e 2025 cujos temas permanentes evoluíram para painéis de nova geração. O antigo painel de Rendimento Escolar deu lugar ao Painel Estratégico do Rendimento Escolar, e o painel de Emendas Parlamentares do DETIN foi sucedido pelo painel de Controle e Monitoramento de Execução.</p>
-  <div class="done">${doneList.map((p) => card(p, { compact: true })).join('')}</div>
 </section>`);
 
 // 5 · Em produção
@@ -320,23 +339,19 @@ sections.push(`<section class="chap">${H2('Projetos em execução', `${N.exec} p
 
 // 7 · Riscos
 resetSub();
-sections.push(`<section class="chap">${H2('Riscos e mitigação', 'Riscos mapeados e sob controle: infraestrutura de hospedagem e ciclo de vida tecnológico.')}
+sections.push(`<section class="chap">${H2('Riscos e mitigação', 'Pontos de atenção em infraestrutura de hospedagem e ciclo de vida tecnológico.')}
   ${H3('Infraestrutura de hospedagem')}
-  <p>As soluções estão distribuídas entre o datacenter interno da SEDUC e o datacenter da PRODAM, que hospeda o ambiente de produção.</p>
-  <table class="mini wide risk"><thead><tr><th>Ambiente</th><th>Risco identificado</th></tr></thead><tbody>
-    <tr><td rowspan="1">Datacenter interno (SEDUC)</td><td>Ausência de redundância elétrica, que configura ponto único de falha para os serviços hospedados.</td></tr>
-    <tr><td rowspan="5">Datacenter PRODAM</td><td>Gestão de incidentes sem visibilidade para a equipe.</td></tr>
-    <tr><td>Política de backup sem garantia de recuperação.</td></tr>
-    <tr><td>Regras de rede alteradas sem comunicação prévia.</td></tr>
-    <tr><td>Janelas de manutenção sem aviso prévio.</td></tr>
-    <tr><td>Baixa previsibilidade de disponibilidade das aplicações críticas da rede.</td></tr>
+  <p>As soluções estão distribuídas principalmente entre o datacenter interno da SEDUC e o datacenter da PRODAM, que hospeda o ambiente de produção.</p>
+  <table class="mini wide risk"><thead><tr><th>Ambiente</th><th>Ponto a alinhar</th></tr></thead><tbody>
+    <tr><td rowspan="1">Datacenter interno (SEDUC)</td><td>Implantação de redundância elétrica, para eliminar o ponto único de falha dos serviços hospedados.</td></tr>
+    <tr><td rowspan="5">Datacenter PRODAM</td><td>Compartilhamento de informações sobre incidentes com a equipe técnica.</td></tr>
+    <tr><td>Política de backup, com testes periódicos de recuperação.</td></tr>
+    <tr><td>Comunicação prévia de alterações em regras de rede.</td></tr>
+    <tr><td>Calendário compartilhado de janelas de manutenção.</td></tr>
+    <tr><td>Definição de níveis de disponibilidade para as aplicações críticas da rede.</td></tr>
   </tbody></table>
   ${H3('Ciclo de vida tecnológico')}
-  <p>Todo framework tem um ciclo de suporte definido pelo fabricante. Dezoito aplicações utilizam Laravel nas versões 8 a 11 e nove utilizam Node.js 18 ou 20, versões cujo suporte de segurança já foi encerrado ou se encerra ao longo de 2026. O SISPAGE, já em Laravel 12, é a referência para a atualização das demais aplicações. A atualização de versões é rotina de segurança da informação e já integra o roadmap, por meio da migração tecnológica de sete sistemas prioritários.</p>
-  <table class="mini"><thead><tr><th>Componente</th><th>Fim do suporte de segurança</th></tr></thead><tbody>
-    <tr><td>Laravel 8 a 10</td><td>fev/2025</td></tr><tr><td>Node.js 18</td><td>abr/2025</td></tr><tr><td>Laravel 11</td><td>mar/2026</td></tr>
-    <tr><td>Node.js 20</td><td>abr/2026</td></tr><tr><td>Laravel 12</td><td>fev/2027</td></tr></tbody></table>
-  <p class="src">Calendários de suporte: laravel.com/docs/releases · nodejs.org/about/releases.</p>
+  <p>Toda tecnologia tem um ciclo de suporte definido pelo fabricante. Hoje, ${aAtualizar} aplicações em produção ou em execução precisam de atualização de versão para permanecer dentro desse ciclo. A atualização é rotina de segurança da informação e deve começar pelos sistemas mais críticos: folha, admissão e controle de acesso. O roadmap já prevê a migração tecnológica de sete sistemas prioritários. O detalhamento por sistema está disponível com a equipe técnica da GETAG.</p>
   ${H3('Estratégia proposta: ambiente interno em containers')}
   <p>O ambiente interno de desenvolvimento e homologação migra para containers, sob gestão da equipe técnica da SEDUC. O ambiente de produção permanece no datacenter da PRODAM e passa a receber as versões por um fluxo de deploy padronizado.</p>
   <div class="pains">
@@ -345,7 +360,7 @@ sections.push(`<section class="chap">${H2('Riscos e mitigação', 'Riscos mapead
     <div><b>Isolamento e segurança</b><p>Aplicações isoladas, com imagens controladas e auditáveis.</p></div>
     <div><b>Uso eficiente da infraestrutura</b><p>Melhor aproveitamento dos servidores internos.</p></div>
   </div>
-  <p>Complementarmente, a iniciativa de observabilidade e automação de backups, prevista no roadmap, endereça a recuperação de dados e o monitoramento contínuo das aplicações, prevenindo situações semelhantes às ocorridas em outubro de 2026.</p>
+  <p>Complementarmente, a iniciativa de observabilidade e automação de backups, prevista no roadmap, endereça a recuperação de dados e o monitoramento contínuo das aplicações.</p>
 </section>`);
 
 // 8 · Roadmap
@@ -359,8 +374,8 @@ sections.push(`<section class="chap">${H2('Roadmap estratégico', `${N.fut} entr
 
 // 9 · Compromissos
 resetSub();
-sections.push(`<section class="chap">${H2('Compromissos')}
-  <p>A partir deste balanço, a GETAG assume cinco compromissos para o próximo ciclo:</p>
+sections.push(`<section class="chap">${H2('Recomendações para a próxima gestão')}
+  <p>A partir deste balanço, a GETAG recomenda cinco prioridades para o próximo ciclo:</p>
   <ol class="prio">
     <li><b>Migrar o ambiente interno para containers.</b> Padronização, entregas ágeis e segurança, com a produção mantida no datacenter da PRODAM.</li>
     <li><b>Manter a base tecnológica atualizada.</b> Evolução de versões alinhada ao ciclo de suporte, priorizando folha, admissão e controle de acesso.</li>

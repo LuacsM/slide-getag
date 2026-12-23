@@ -128,7 +128,6 @@ const STATES = {
   tempos:      { uA: 0.38, uB: 0, cam: [0, 0, 22],   look: [0, 0, 0],     fov: 50, o: 0.75, c: [0, 0, -4], k: 1.6 },
   cap1:        { uA: 0,    uB: 0, cam: [2, 0, 7],    look: [3, 0, -10],   fov: 60 },
   passado:     { uA: 0,    uB: 0, cam: [0, 0, 20],   look: [0, 0, 0],     fov: 50 },
-  ciclo:       { uA: 0,    uB: 0, cam: [5, -2, 15],  look: [5, 0, -4],    fov: 52, o: 0.55 },
   cap2:        { uA: 1,    uB: 0, cam: [0, 0, 17],   look: [0, 0, 0],     fov: 46, c: [5.6, 0.2, -2], k: 1.45 },
   presente:    { uA: 1,    uB: 0, cam: [0, 0, 17],   look: [0, 0, 0],     fov: 46, c: SPHERE_DONUT },
   frentes:     { uA: 1,    uB: 0, cam: [0, 0, 17],   look: [0, 0, 0],     fov: 46, c: [0, -19, -8], k: 3.4, o: 0.7 },

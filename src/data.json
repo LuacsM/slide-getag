@@ -1,15 +1,14 @@
 {
-  "total": 86,
+  "total": 76,
   "porStatus": {
     "producao": 49,
     "andamento": 13,
-    "descontinuado": 10,
     "futuro": 14
   },
   "porTipo": {
-    "web": 47,
+    "web": 44,
     "app": 5,
-    "analytics": 31,
+    "analytics": 24,
     "outros": 3
   },
   "producaoPorTipo": {
@@ -26,10 +25,9 @@
   },
   "qualidade": {
     "semStatus": 0,
-    "semAno": 16,
+    "semAno": 13,
     "linhasRef": 0
   },
-  "descontinuadosPainel": 7,
   "versao2026": 41,
   "futuros": [
     "SISTEMA GAE-3.0",
@@ -62,5 +60,5 @@
     "Sistema de Gerenciamento de Formação Continuada – SIGEFCON",
     "GLPI - KUË"
   ],
-  "geradoEm": "2026-12-23T18:22:00.663Z"
+  "geradoEm": "2026-12-23T19:41:42.657Z"
 }
