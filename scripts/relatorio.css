@@ -34,7 +34,8 @@ b { font-weight: 650; color: var(--navy); }
 .cover .eyebrow::before { content: ''; width: 14mm; height: 1.5px; background: var(--green); }
 .cover h1 { margin: 0; font: 700 58pt/0.98 'Inter'; letter-spacing: -0.045em; color: var(--navy); }
 .cover h1 em { font: italic 400 66pt/1 'Instrument Serif', serif; letter-spacing: -0.01em; color: var(--dgreen); }
-.cover .sub { margin-top: 10mm; max-width: 125mm; font-size: 14pt; line-height: 1.45; color: var(--muted); text-align: left; }
+.cover .unit { margin: 8mm 0 0; font: 650 15pt/1.3 'Inter'; letter-spacing: -0.01em; color: var(--navy); text-align: left; }
+.cover .sub { margin-top: 4mm; max-width: 125mm; font-size: 14pt; line-height: 1.45; color: var(--muted); text-align: left; }
 .cover .foot { position: absolute; left: 22mm; right: 22mm; bottom: 70mm; display: flex; justify-content: space-between; align-items: center; font: 600 8.5pt 'Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); }
 .cover .foot .detin { height: 6mm; }
 .cover .wave { position: absolute; left: -45mm; bottom: 2mm; width: 300mm; height: 34mm; object-fit: fill; opacity: 0.9; }
@@ -90,11 +91,11 @@ table.mini.risk td, table.mini.risk th { text-align: left !important; }
 table.mini.risk td[rowspan] { font-weight: 650; color: var(--navy); width: 48mm; }
 table.mini tr.tot td { font-weight: 700; color: var(--navy); border-bottom: none; }
 
-.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 7mm 0; margin-top: 9mm; }
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 4mm 0; margin-top: 6mm; }
 .team figure { flex: 0 0 calc(100% / 6); }
 .team figure { margin: 0; text-align: center; break-inside: avoid; }
-.team img { width: 22mm; height: 22mm; border-radius: 50%; object-fit: cover; border: 0.6mm solid #fff; box-shadow: 0 0 0 0.4mm rgba(36, 48, 94, 0.18); }
-.team figcaption b { display: block; margin-top: 2mm; font-size: 8pt; line-height: 1.2; }
+.team img { width: 18mm; height: 18mm; border-radius: 50%; object-fit: cover; border: 0.6mm solid #fff; box-shadow: 0 0 0 0.4mm rgba(36, 48, 94, 0.18); }
+.team figcaption b { display: block; margin-top: 1.5mm; font-size: 8pt; line-height: 1.2; }
 .team figcaption span { display: block; font-size: 6.9pt; color: var(--muted); line-height: 1.25; }
 
 .pains { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 3mm 0 5mm; }

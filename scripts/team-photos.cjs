@@ -39,6 +39,7 @@ const PEOPLE = {
   'Natália Araújo': ['Natália Araújo', 'Analista de Testes', 'Qualidade'],
   'RAFAEL PIRES': ['Rafael Pires', 'Administrador de Banco de Dados', 'Banco de Dados'],
   'Eduardo Barbosa': ['Eduardo Barbosa', 'Analista de Dados', 'Dados'],
+  'AYRTON NEVES': ['Ayrton Neves', 'Estagiário', 'Estágio'],
   'Giovane Carvalho': ['Giovane Carvalho', 'Estagiário', 'Estágio'],
   'Samarlon de Souza': null, // não faz mais parte da equipe
 };

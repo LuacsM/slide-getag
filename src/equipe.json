@@ -149,6 +149,12 @@
       "img": "./assets/equipe/rafael-pires.jpg"
     },
     {
+      "name": "Ayrton Neves",
+      "role": "Estagiário",
+      "group": "Estágio",
+      "img": "./assets/equipe/ayrton-neves.jpg"
+    },
+    {
       "name": "Giovane Carvalho",
       "role": "Estagiário",
       "group": "Estágio",

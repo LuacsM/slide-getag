@@ -225,7 +225,7 @@ const sections = [];
 // 1 · Apresentação
 resetSub();
 sections.push(`<section class="chap">${H2('Apresentação')}
-  <p>Este relatório consolida o portfólio de soluções tecnológicas concebidas, desenvolvidas e sustentadas pela GETAG, no âmbito do Departamento de Tecnologia da Informação (DETIN) da Secretaria de Estado de Educação e Desporto Escolar do Amazonas (SEDUC-AM).</p>
+  <p>Este relatório consolida o portfólio de soluções tecnológicas concebidas, desenvolvidas e sustentadas pela Gerência de Tecnologia de Apoio à Gestão (GETAG), no âmbito do Departamento de Tecnologia da Informação (DETIN) da Secretaria de Estado de Educação e Desporto Escolar do Amazonas (SEDUC-AM).</p>
   <p>O documento complementa a apresentação executiva <i>GETAG em números</i>. Enquanto a apresentação privilegia indicadores, este relatório registra o contexto que motivou cada solução, os objetivos perseguidos, os resultados alcançados e a trajetória do portfólio ao longo do tempo. A leitura está organizada em três tempos: o cenário de origem e os projetos concluídos (passado), as soluções em operação e em execução (presente) e o roadmap estratégico (futuro).</p>
   <div class="kpis">
     <div><b>${N.total}</b><span>projetos no portfólio</span></div>
@@ -419,6 +419,7 @@ function html(pages = {}, variant = 'padrao', flow = new Set()) {
   <div class="ct">
     <p class="eyebrow">DETIN · GETAG · SEDUC-AM</p>
     <h1>Relatório<br/><em>GETAG.</em></h1>
+    <p class="unit">Gerência de Tecnologia de Apoio à Gestão</p>
     <p class="sub">Portfólio de soluções tecnológicas da SEDUC-AM: trajetória, operação atual e perspectivas.</p>
   </div>
   <div class="foot"><img class="detin" src="${asset('detin-getag.svg')}" alt="DETIN · GETAG"/><span>Manaus · Dezembro de 2026</span></div>
@@ -427,6 +428,7 @@ function html(pages = {}, variant = 'padrao', flow = new Set()) {
   <div class="ct">
     <p class="eyebrow">DETIN · GETAG · SEDUC-AM</p>
     <h1>Relatório<br/><em>GETAG.</em></h1>
+    <p class="unit">Gerência de Tecnologia de Apoio à Gestão</p>
     <p class="sub">Portfólio de soluções tecnológicas da SEDUC-AM: trajetória, operação atual e perspectivas.</p>
   </div>
   <div class="foot"><img class="detin" src="${asset('detin-getag.svg')}" alt="DETIN · GETAG"/><span>Manaus · Dezembro de 2026</span></div>
@@ -476,7 +478,7 @@ await Promise.all([['padrao', 'Relatorio-GETAG'], ['timbrado', 'Relatorio-GETAG-
   // capítulos começam em página nova; se a página anterior ficaria quase vazia (sobra de 2–3 linhas),
   // o capítulo passa a começar logo abaixo dessa sobra
   const flow = new Set();
-  const MARG = variant === 'timbrado' ? [50, 44] : [20, 20];
+  const MARG = variant === 'timbrado' ? [44, 40] : [20, 20];
   const chapIds = toc.filter((t) => t.lvl === 1).map((t) => t.id);
   let pages = {};
   for (let pass = 0; pass < toc.length; pass++) {
