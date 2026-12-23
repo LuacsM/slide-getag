@@ -3,7 +3,9 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import { promisify } from 'node:util';
+import { execFile, execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
@@ -67,6 +69,7 @@ const META = {
   80: ['Migração tecnológica de sete sistemas', 'f-plat'], 81: ['Portal Saber Mais', 'f-dados'],
   82: ['Admissional PSS – Administradores', 'f-pess'], 83: ['Admissional PSS – Diretores', 'f-pess'],
   84: ['Observabilidade e automação de backups', 'f-plat'],
+  85: ['GLPI Kuë – Gestão de Chamados', 'base'],
 };
 
 const FRENTES = [
@@ -92,8 +95,20 @@ const OVR = {
   76: { obj: 'Canal único para as escolas solicitarem materiais de expediente, utensílios e mobiliário.' },
   77: { obj: 'Disponibilizar dados públicos da educação a pesquisadores, órgãos e sociedade, em cumprimento à Lei de Acesso à Informação (LAI).' },
   78: { obj: 'Integrar os sistemas existentes ao autenticador único do Governo Federal (Gov.br).' },
+  85: {
+    obj: 'Centralizar os chamados do DETIN em um novo sistema de gerenciamento.',
+    prob: 'Os chamados chegam por diversos canais e, sem centralização e priorização adequadas, podem não ser atendidos em tempo hábil.',
+    ben: 'Facilidade na comunicação e no acompanhamento dos atendimentos, além da centralização dos pedidos.',
+  },
 };
-const TECH = { 11: 'PostgreSQL · Laravel · Node.js · React', 63: 'MySQL · Java (JSF/PrimeFaces)' };
+const TECH = {
+  8: 'Swift · C++ · OpenCV · TensorFlow Lite · API REST em Laravel',
+  9: 'Android (Kotlin/Java) · OpenCV · TensorFlow Lite · API REST em Laravel',
+  11: 'PostgreSQL · Laravel · Node.js · React', 63: 'MySQL · Java (JSF/PrimeFaces)',
+  65: 'Laravel · Node.js · React', 68: 'API em Node.js',
+  69: 'React Native 0.88 (Android e iOS) · API REST em Laravel', 75: 'React Native 0.88 · API REST em Laravel',
+  85: 'PHP · HTML · CSS',
+};
 
 /* ------------------------------ helpers ------------------------------ */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -143,6 +158,7 @@ const STATUS = (s) => {
 const techOf = (i, raw) => TECH[i] || String(raw).replace(/\s+/g, ' ').trim()
   .replace(/NODE\s?/gi, 'Node.js ').replace(/NodeJs\s?/gi, 'Node.js ').replace(/Node\.js\.js/g, 'Node.js')
   .replace(/NextJs\s?/gi, 'Next.js ').replace(/\bNext (\d)/g, 'Next.js $1').replace(/ReactJs\s?/gi, 'React ')
+  .replace(/^Tecnologias candidatas compiladas:\s*/i, '').replace(/\.Net Core/gi, '.NET Core').replace(/ v(\d)/g, ' $1')
   .replace(/\s+,/g, ',').replace(/,\s*/g, ' · ').replace(/\s+/g, ' ').trim();
 
 const P = rows.map((r, i) => {
@@ -154,7 +170,8 @@ const P = rows.map((r, i) => {
     type: TYPE[String(r['TIPO PROJETO']).trim()] || (i === 73 ? 'Aplicação web' : 'Plataforma'),
     ano: /^\d{4}$/.test(ano) ? ano : '',
     tech: techOf(i, r['FRAMEWORK/TECNOLOGIA/VERSÃO']),
-    obj: OVR[i]?.obj || r.OBJETIVO, prob: OVR[i]?.prob || r.PROBLEMA, ben: r['BENEFÍCIOS'],
+    obj: OVR[i]?.obj || r.OBJETIVO, prob: OVR[i]?.prob || r.PROBLEMA, ben: OVR[i]?.ben || r['BENEFÍCIOS'],
+    techLabel: /candidatas/i.test(r['FRAMEWORK/TECNOLOGIA/VERSÃO']) ? 'Tecnologias candidatas' : 'Tecnologia',
   };
 });
 const by = (k) => P.filter((p) => p.stKey === k);
@@ -174,7 +191,7 @@ function card(p, { benLabel = 'Resultados e benefícios', compact = false } = {}
   const short = [p.prob, p.obj, compact ? '' : p.ben].join('').length < 1100;
   return `<article class="sol${short ? ' short' : ''}">
     <header><h4>${esc(p.name)}</h4><div class="chips">${chips.join('')}</div></header>
-    ${p.tech ? `<p class="tech"><b>Tecnologia</b> ${esc(p.tech)}</p>` : ''}
+    ${p.tech ? `<p class="tech"><b>${p.techLabel}</b> ${esc(p.tech)}</p>` : ''}
     <dl>${rowsHtml}</dl>
   </article>`;
 }
@@ -315,7 +332,7 @@ sections.push(`<section class="chap">${H2('Riscos e mitigação', 'Riscos mapead
     <tr><td>Baixa previsibilidade de disponibilidade das aplicações críticas da rede.</td></tr>
   </tbody></table>
   ${H3('Ciclo de vida tecnológico')}
-  <p>Todo framework tem um ciclo de suporte definido pelo fabricante. Treze aplicações utilizam Laravel nas versões 8 a 11 e nove utilizam Node.js 18 ou 20, versões cujo suporte de segurança já foi encerrado ou se encerra ao longo de 2026. O SISPAGE, já em Laravel 12, é a referência para a atualização das demais aplicações. A atualização de versões é rotina de segurança da informação e já integra o roadmap, por meio da migração tecnológica de sete sistemas prioritários.</p>
+  <p>Todo framework tem um ciclo de suporte definido pelo fabricante. Dezoito aplicações utilizam Laravel nas versões 8 a 11 e nove utilizam Node.js 18 ou 20, versões cujo suporte de segurança já foi encerrado ou se encerra ao longo de 2026. O SISPAGE, já em Laravel 12, é a referência para a atualização das demais aplicações. A atualização de versões é rotina de segurança da informação e já integra o roadmap, por meio da migração tecnológica de sete sistemas prioritários.</p>
   <table class="mini"><thead><tr><th>Componente</th><th>Fim do suporte de segurança</th></tr></thead><tbody>
     <tr><td>Laravel 8 a 10</td><td>fev/2025</td></tr><tr><td>Node.js 18</td><td>abr/2025</td></tr><tr><td>Laravel 11</td><td>mar/2026</td></tr>
     <tr><td>Node.js 20</td><td>abr/2026</td></tr><tr><td>Laravel 12</td><td>fev/2027</td></tr></tbody></table>
@@ -433,13 +450,16 @@ fs.writeFileSync(LH_HTML, `<!DOCTYPE html><html><head><meta charset="utf-8"><sty
 execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files',
   '--virtual-time-budget=4000', `--print-to-pdf=${LH_PDF}`, pathToFileURL(LH_HTML).href], { stdio: 'ignore' });
 
-for (const [variant, base] of [['padrao', 'Relatorio-GETAG'], ['timbrado', 'Relatorio-GETAG-timbrado']]) {
+// as duas versões são geradas em paralelo, cada uma com seu próprio perfil temporário do Chrome
+const run = promisify(execFile);
+await Promise.all([['padrao', 'Relatorio-GETAG'], ['timbrado', 'Relatorio-GETAG-timbrado']].map(async ([variant, base]) => {
+  const PROFILE = fs.mkdtempSync(path.join(os.tmpdir(), 'getag-'));
   const HTML = path.join(OUT, `${base}.html`);
   const PDF = path.join(OUT, `${base}.pdf`);
-  const render = (pages, flow) => {
+  const render = async (pages, flow) => {
     fs.writeFileSync(HTML, html(pages, variant, flow));
-    execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files',
-      '--virtual-time-budget=8000', `--print-to-pdf=${PDF}`, pathToFileURL(HTML).href], { stdio: 'ignore' });
+    await run(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files', `--user-data-dir=${PROFILE}`,
+      '--virtual-time-budget=8000', `--print-to-pdf=${PDF}`, pathToFileURL(HTML).href]);
   };
   const findPages = async () => {
     const doc = await getDocument({ data: new Uint8Array(fs.readFileSync(PDF)) }).promise;
@@ -459,12 +479,10 @@ for (const [variant, base] of [['padrao', 'Relatorio-GETAG'], ['timbrado', 'Rela
   const MARG = variant === 'timbrado' ? [50, 44] : [20, 20];
   const chapIds = toc.filter((t) => t.lvl === 1).map((t) => t.id);
   let pages = {};
-  for (let pass = 0; pass < 4; pass++) {
-    render(pages, flow);
+  for (let pass = 0; pass < toc.length; pass++) {
+    await render(pages, flow);
     ({ pages } = await findPages());
-    render(pages, flow);
-    ({ pages } = await findPages());
-    const fill = JSON.parse(execFileSync('python', [path.join(ROOT, 'scripts/preenchimento.py'), PDF, ...MARG.map(String)]).toString());
+    const fill = JSON.parse((await run('python', [path.join(ROOT, 'scripts/preenchimento.py'), PDF, ...MARG.map(String)])).stdout);
     let changed = false;
     chapIds.forEach((id, i) => {
       const prev = pages[id] - 2; // índice 0-based da página anterior ao início do capítulo
@@ -472,11 +490,14 @@ for (const [variant, base] of [['padrao', 'Relatorio-GETAG'], ['timbrado', 'Rela
     });
     if (!changed) break;
   }
+  await render(pages, flow); // numeração definitiva do sumário
   const final = await findPages();
+  if (JSON.stringify(final.pages) !== JSON.stringify(pages)) throw new Error(`${base}: sumário divergente das páginas`);
   if (variant === 'timbrado') {
     execFileSync('python', [path.join(ROOT, 'scripts/aplica-timbrado.py'), PDF, LH_PDF], { stdio: 'inherit' });
   }
   console.log(`${base}.pdf · páginas: ${final.total} · seções: ${Object.keys(final.pages).length}/${toc.length}`);
-}
+  fs.rmSync(PROFILE, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}));
 fs.rmSync(LH_HTML, { force: true });
 fs.rmSync(LH_PDF, { force: true });

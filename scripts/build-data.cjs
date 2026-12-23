@@ -16,7 +16,7 @@ const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().to
 // Normaliza status (corrige grafias como "EM PRDUÇÃO").
 function status(r) {
   const s = norm(r.STATUS);
-  if (/^EM PRO?DUCAO/.test(s)) return 'producao';
+  if (/^(EM )?PRO?DUCAO/.test(s)) return 'producao';
   if (s.includes('DESENVOLVIMENTO') || s.includes('HOMOLOGA') || s.includes('AGUARDANDO')) return 'andamento';
   if (s.includes('ENTREGA FUTURA')) return 'futuro';
   if (s.includes('DESCONTINUADO')) return 'descontinuado';
@@ -35,8 +35,8 @@ function tipo(r) {
 
 const items = rows.map((r) => {
   const tec = String(r['FRAMEWORK/TECNOLOGIA/VERSÃO']);
-  const laravel = (tec.match(/laravel\s*(\d+)/gi) || []).map((s) => +s.match(/\d+/)[0]);
-  const node = (tec.match(/node(?:\s*js|\.js)?\s*(\d+)/gi) || []).map((s) => +s.match(/\d+$/)[0]);
+  const laravel = (tec.match(/laravel\s*v?(\d+)/gi) || []).map((s) => +s.match(/\d+/)[0]);
+  const node = (tec.match(/node(?:\s*js|\.js)?\s*v?(\d+)/gi) || []).map((s) => +s.match(/\d+$/)[0]);
   return {
     nome: String(r.SISTEMA).replace(/\s+/g, ' ').trim(),
     status: status(r),

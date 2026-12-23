@@ -167,3 +167,6 @@ table.mini:not(.wide):not(.areas) { margin-left: auto; margin-right: auto; }
 .dom > .dom-head > h3 { margin-top: 10mm; padding-top: 4mm; border-top: 2px solid var(--navy); }
 .dom .dom-head .intro { text-indent: 10mm; }
 .chap.flow { break-before: auto; margin-top: 12mm; padding-top: 8mm; border-top: 2px solid var(--green); }
+
+/* compromisso não se divide entre páginas */
+.prio li { break-inside: avoid; }

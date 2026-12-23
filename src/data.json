@@ -1,27 +1,27 @@
 {
-  "total": 85,
+  "total": 86,
   "porStatus": {
-    "producao": 48,
+    "producao": 49,
     "andamento": 13,
     "descontinuado": 10,
     "futuro": 14
   },
   "porTipo": {
-    "web": 46,
+    "web": 47,
     "app": 5,
     "analytics": 31,
     "outros": 3
   },
   "producaoPorTipo": {
-    "web": 24,
+    "web": 25,
     "app": 1,
     "analytics": 23
   },
-  "producao2026": 32,
+  "producao2026": 33,
   "tecnologia": {
-    "comVersao": 19,
-    "semSuporte": 19,
-    "laravelLegado": 13,
+    "comVersao": 24,
+    "semSuporte": 24,
+    "laravelLegado": 18,
     "nodeLegado": 9
   },
   "qualidade": {
@@ -56,11 +56,11 @@
     "API GATEWAY",
     "MONITORAMENTO DA POLÍTICA NACIONAL DE ENSINO MÉDIO",
     "PSS DIVERSIDADE INDÍGENA",
-    "SISTEMA SELO ESCOLA ANTIRRACISTA - SEAN",
     "SISTEMA DE AUTOMAÇÃO DE CARGAS VAGAS - SACV",
     "APLICATIVO GPTEC – App GPTEC",
     "APLICATIVO GAE ESTOQUE ESCOLA- App GAE ESCOLA",
-    "Sistema de Gerenciamento de Formação Continuada – SIGEFCON"
+    "Sistema de Gerenciamento de Formação Continuada – SIGEFCON",
+    "GLPI - KUË"
   ],
-  "geradoEm": "2026-11-09T17:46:51.460Z"
+  "geradoEm": "2026-12-23T18:22:00.663Z"
 }
